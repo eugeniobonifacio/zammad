@@ -38,6 +38,40 @@ class Whatsapp::Webhook::Message
     raise NotImplementedError
   end
 
+  # A conversation started from an ad or a post carries a referral, whatever the
+  #   message type is. Its link, headline and text are shown above the message,
+  #   which makes the article HTML: plain text bodies are converted, so that line
+  #   breaks and special characters are preserved.
+  def article_body
+    return body if referral_html.blank?
+
+    content = content_type == 'text/html' ? body : "<p>#{body.to_s.text2html}</p>"
+
+    "#{referral_html}#{content}"
+  end
+
+  def article_content_type
+    referral_html.present? ? 'text/html' : content_type
+  end
+
+  # All referral fields are optional, depending on the kind of ad or post.
+  def referral_html
+    return @referral_html if defined?(@referral_html)
+
+    referral = @data.dig(:entry, 0, :changes, 0, :value, :messages, 0, :referral) || {}
+    lines    = []
+
+    if referral[:source_url].present?
+      url = CGI.escapeHTML(referral[:source_url])
+      lines << "<a href=\"#{url}\">🔗 #{url}</a>"
+    end
+
+    lines << "<b>#{referral[:headline].text2html}</b>" if referral[:headline].present?
+    lines << referral[:body].text2html if referral[:body].present?
+
+    @referral_html = lines.present? ? "<p>#{lines.join('<br>')}</p>" : nil
+  end
+
   def create_or_update_user
     User.by_mobile(number: user_info[:mobile]) || create_user
   end
@@ -113,8 +147,8 @@ class Whatsapp::Webhook::Message
       to:           "#{@channel.options[:name]} (#{@channel.options[:phone_number]})",
       message_id:   article_preferences[:message_id],
       internal:     false,
-      body:         body,
-      content_type: content_type,
+      body:         article_body,
+      content_type: article_content_type,
       preferences:  {
         whatsapp: article_preferences,
       },
