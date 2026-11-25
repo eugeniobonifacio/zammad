@@ -19,7 +19,6 @@ class ScheduledWhatsappReminderJob < ApplicationJob
     return if Ticket::State.where(name: %w[closed merged removed]).pluck(:id).include?(ticket.state_id)
 
     profile_name = ticket.preferences.dig(:whatsapp, :from, :display_name)
-    phone_number = ticket.preferences.dig(:whatsapp, :from, :phone_number)
 
     reminder_message = channel.options[:reminder_message].presence || DEFAULT_REMINDER_MESSAGE
     translated_reminder_message = Translation.translate(locale, reminder_message)
@@ -30,12 +29,21 @@ class ScheduledWhatsappReminderJob < ApplicationJob
         type_id:      Ticket::Article::Type.lookup(name: 'whatsapp message').id,
         sender_id:    Ticket::Article::Sender.lookup(name: 'System').id,
         from:         "#{channel.options[:name]} (#{channel.options[:phone_number]})",
-        to:           "#{profile_name} (#{phone_number})",
+        to:           "#{profile_name} (#{recipient(ticket)})",
         subject:      translated_reminder_message.truncate(100, omission: '…'),
         internal:     false,
         body:         translated_reminder_message,
         content_type: 'text/plain',
       )
     end
+  end
+
+  private
+
+  # Customers without a phone number are shown with their username or BSUID.
+  def recipient(ticket)
+    from = ticket.preferences.dig(:whatsapp, :from) || {}
+
+    from[:phone_number].presence || from[:username].presence || from[:user_id]
   end
 end
