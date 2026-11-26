@@ -1,0 +1,74 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: whatsapp\n"
+"Language: it-it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Define a default value for each parameter of a message template. It is filled in when an agent selects the template, and can be changed before sending."
+msgstr "Definisci un valore predefinito per ogni parametro di un modello di messaggio. Viene inserito quando un operatore seleziona il modello e può essere modificato prima dell'invio."
+
+msgid "Hide this message template from the agents."
+msgstr "Nascondi questo modello di messaggio agli operatori."
+
+msgid "Message template"
+msgstr "Modello di messaggio"
+
+msgid "Message templates"
+msgstr "Modelli di messaggio"
+
+msgid "No WhatsApp channel is available for this ticket."
+msgstr "Nessun canale WhatsApp è disponibile per questo ticket."
+
+msgid "No active WhatsApp channel is available."
+msgstr "Nessun canale WhatsApp attivo è disponibile."
+
+msgid "No message template can be sent via this channel."
+msgstr "Nessun modello di messaggio può essere inviato tramite questo canale."
+
+msgid "Parameter %s"
+msgstr "Parametro %s"
+
+msgid "Please fill in all parameters of the message template."
+msgstr "Compila tutti i parametri del modello di messaggio."
+
+msgid "Please select a message template."
+msgstr "Seleziona un modello di messaggio."
+
+msgid "The WhatsApp message template is not available."
+msgstr "Il modello di messaggio WhatsApp non è disponibile."
+
+msgid "The customer has neither a mobile number in international format nor a WhatsApp user ID."
+msgstr "Il cliente non ha né un numero di cellulare in formato internazionale né un ID utente WhatsApp."
+
+msgid "The message could not be sent."
+msgstr "Non è stato possibile inviare il messaggio."
+
+msgid "The message templates could not be loaded."
+msgstr "Non è stato possibile caricare i modelli di messaggio."
+
+msgid "The message templates could not be saved."
+msgstr "Non è stato possibile salvare i modelli di messaggio."
+
+msgid "The parameters of the WhatsApp message template are incomplete."
+msgstr "I parametri del modello di messaggio WhatsApp sono incompleti."
+
+msgid "This message template has no parameters."
+msgstr "Questo modello di messaggio non ha parametri."
+
+msgid "This parameter may be left empty."
+msgstr "Questo parametro può essere lasciato vuoto."
+
+msgid "Variables of the ticket and of the current agent can be used, e.g. %s or %s. Type \"::\" in a field to choose from the list of variables."
+msgstr "Si possono usare le variabili del ticket e dell'operatore corrente, ad esempio %s o %s. Digita \"::\" in un campo per scegliere dall'elenco delle variabili."
+
+msgid "WhatsApp message template"
+msgstr "Modello di messaggio WhatsApp"
+
+msgid "WhatsApp message templates"
+msgstr "Modelli di messaggio WhatsApp"
+
+msgid "A WhatsApp message template was sent %s. Further WhatsApp messages can be sent as soon as the customer replies."
+msgstr "Un modello di messaggio WhatsApp è stato inviato %s. Sarà possibile inviare altri messaggi WhatsApp non appena il cliente risponde."
