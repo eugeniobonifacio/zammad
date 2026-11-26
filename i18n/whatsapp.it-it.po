@@ -72,3 +72,6 @@ msgstr "Modelli di messaggio WhatsApp"
 
 msgid "A WhatsApp message template was sent %s. Further WhatsApp messages can be sent as soon as the customer replies."
 msgstr "Un modello di messaggio WhatsApp è stato inviato %s. Sarà possibile inviare altri messaggi WhatsApp non appena il cliente risponde."
+
+msgid "Send message template"
+msgstr "Invia modello di messaggio"
