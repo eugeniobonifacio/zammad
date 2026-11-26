@@ -7,7 +7,7 @@ class Service::Ticket::Article::Type::BaseDeliver < Service::Base
     @article = Ticket::Article.find(article_id)
     @ticket = Ticket.lookup(id: article.ticket_id)
 
-    error!(message: "Can't find ticket.preferences['channel_id'] for Ticket.find(#{ticket.id})") if !ticket.preferences['channel_id']
+    error!(message: "Can't find ticket.preferences['channel_id'] for Ticket.find(#{ticket.id})") if !channel_id
 
     @channel = find_channel
     check_channel!
@@ -38,12 +38,16 @@ class Service::Ticket::Article::Type::BaseDeliver < Service::Base
     raise NotImplementedError
   end
 
+  def channel_id
+    ticket.preferences['channel_id']
+  end
+
   def find_channel
-    Channel.lookup(id: ticket.preferences['channel_id'])
+    Channel.lookup(id: channel_id)
   end
 
   def check_channel!
-    error!(message: "Channel.find(#{ticket.preferences['channel_id']}) does not exist anymore!") if !channel
+    error!(message: "Channel.find(#{channel_id}) does not exist anymore!") if !channel
     error!(message: "Channel.find(#{channel.id}) isn't a #{channel_adapter} channel!") if channel.options[:adapter] != channel_adapter
   end
 

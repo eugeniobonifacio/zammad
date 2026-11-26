@@ -27,13 +27,8 @@ class Whatsapp::Retry::Media
   end
 
   def find_channel!
-    channel_id = article.ticket.preferences&.dig('channel_id')
-    raise ArticleInvalidError if channel_id.nil?
-
-    Channel.find_by(id: channel_id).tap do |channel|
-      if channel.nil? || channel.area != 'WhatsApp::Business' || !channel.active
-        raise ArticleInvalidError
-      end
+    Whatsapp::TicketChannel.find(article.ticket).tap do |channel|
+      raise ArticleInvalidError if channel.nil? || !channel.active
     end
   end
 

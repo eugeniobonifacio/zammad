@@ -11,6 +11,8 @@ class Channel::Driver::Whatsapp
       recipient:        attr[:recipient]
     )
 
+    return message.deliver(**attr[:template].to_h.symbolize_keys) if attr[:message_type] == 'template'
+
     if attr[:message_type] == 'text'
       return message.deliver(
         body: attr[:body]

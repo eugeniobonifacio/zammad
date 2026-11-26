@@ -281,7 +281,7 @@ msgstr ""
 msgid "%s is required."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:67
+#: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:63
 msgid "%s is sent without text caption"
 msgstr ""
 
@@ -450,7 +450,7 @@ msgstr ""
 msgid "%s user to %s user"
 msgstr ""
 
-#: lib/whatsapp/webhook/message.rb:53
+#: lib/whatsapp/webhook/message.rb:126
 msgid "%s via WhatsApp"
 msgstr ""
 
@@ -602,6 +602,10 @@ msgstr ""
 
 #: app/assets/javascripts/app/models/calendar.coffee
 msgid "A **calendar** is needed to calculate escalations based on business hours and to send out escalation notifications.\n\nDefine a **\"standard\"** calendar which is valid system-wide. The escalation notifications will only be sent to your agents during the defined business hours.\n\nIf you have customers with different business hours, you can create multiple calendars. Tickets are linked to calendars using **SLAs**."
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/ticket_zoom/channel.coffee:24
+msgid "A WhatsApp message template was sent %s. Further WhatsApp messages can be sent as soon as the customer replies."
 msgstr ""
 
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingAppearance.vue:45
@@ -2164,7 +2168,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:145
 #: app/assets/javascripts/app/controllers/_channel/facebook.coffee:99
 #: app/assets/javascripts/app/controllers/_channel/telegram.coffee:67
-#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:68
+#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:79
 #: app/assets/javascripts/app/controllers/_integration/exchange.coffee:179
 #: app/assets/javascripts/app/controllers/_integration/pgp.coffee:239
 #: app/assets/javascripts/app/controllers/_profile/token_access.coffee:66
@@ -2457,7 +2461,7 @@ msgstr ""
 msgid "Attributes to compare"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:60
+#: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:56
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:19
 #: lib/validations/ticket_article_validator/whatsapp_message.rb:8
 msgid "Audio file"
@@ -2624,7 +2628,7 @@ msgstr ""
 msgid "Automatic account linking notification"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:184
+#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:337
 msgid "Automatic reminders"
 msgstr ""
 
@@ -3492,6 +3496,7 @@ msgstr ""
 #: app/assets/javascripts/app/models/email_address.coffee:34
 #: app/assets/javascripts/app/models/postmaster_filter.coffee:11
 #: app/assets/javascripts/app/views/ticket_zoom/article_view.jst.eco:164
+#: app/assets/javascripts/app/views/ticket_zoom/whatsapp_template_modal.jst.eco:12
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/ArticleMeta/useArticleMeta.ts:129
 #: app/frontend/apps/mobile/pages/ticket/components/TicketDetailView/ArticleMetadataDialog.vue:114
 #: app/frontend/shared/entities/ticket/composables/useTicketEditForm.ts:170
@@ -4876,6 +4881,7 @@ msgstr ""
 msgid "Current Token"
 msgstr ""
 
+#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:195
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:832
 #: app/assets/javascripts/app/models/ai_text_tool.coffee:20
 #: app/assets/javascripts/app/models/signature.coffee:21
@@ -5291,6 +5297,10 @@ msgstr ""
 
 #: app/models/object_manager/attribute/data_option_validator.rb:47
 msgid "Default value is required."
+msgstr ""
+
+#: app/assets/javascripts/app/views/whatsapp/template_mapping.jst.eco:6
+msgid "Define a default value for each parameter of a message template. It is filled in when an agent selects the template, and can be changed before sending."
 msgstr ""
 
 #: app/assets/javascripts/app/views/settings/ticket_auto_assignment.jst.eco:15
@@ -6632,7 +6642,7 @@ msgstr ""
 msgid "Do you want to handle them before closing this ticket?"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:64
+#: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:60
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:39
 #: lib/validations/ticket_article_validator/whatsapp_message.rb:12
 msgid "Document file"
@@ -6842,7 +6852,7 @@ msgid "Easter holiday"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:650
-#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:60
+#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:61
 #: app/assets/javascripts/app/controllers/organization_profile/action_row.coffee:36
 #: app/assets/javascripts/app/controllers/tag.coffee:118
 #: app/assets/javascripts/app/controllers/translation.coffee:92
@@ -6857,7 +6867,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/profile/password.jst.eco:72
 #: app/assets/javascripts/app/views/sla/index.jst.eco:60
 #: app/assets/javascripts/app/views/telegram/index.jst.eco:44
-#: app/assets/javascripts/app/views/whatsapp/index.jst.eco:51
+#: app/assets/javascripts/app/views/whatsapp/index.jst.eco:52
 #: app/assets/javascripts/app/views/widget/text_module.jst.eco:11
 #: app/frontend/apps/desktop/pages/organization/components/OrganizationDetailTopBar/actions/edit.ts:13
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSettingTwoFactorAuth.vue:160
@@ -8176,7 +8186,7 @@ msgstr ""
 msgid "Fingerprint"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:263
+#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:416
 #: app/assets/javascripts/app/views/clues/clues_content.jst.eco:17
 #: app/assets/javascripts/app/views/getting_started/email_pre_configured.jst.eco:17
 #: app/frontend/apps/desktop/pages/guided-setup/views/GuidedSetupManual/GuidedSetupManualChannelEmailPreConfigured.vue:73
@@ -9192,6 +9202,10 @@ msgstr ""
 msgid "Hide notification"
 msgstr ""
 
+#: app/assets/javascripts/app/views/whatsapp/template_mapping.jst.eco:17
+msgid "Hide this message template from the agents."
+msgstr ""
+
 #: app/assets/javascripts/app/models/ticket_priority.coffee:7
 msgid "High priority"
 msgstr ""
@@ -9509,7 +9523,7 @@ msgstr ""
 msgid "Image exceeds the maximum resizable pixel count."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:61
+#: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:57
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:29
 #: lib/validations/ticket_article_validator/whatsapp_message.rb:9
 msgid "Image file"
@@ -10499,6 +10513,8 @@ msgstr ""
 #: app/assets/javascripts/app/views/popover/kb_generic.jst.eco:40
 #: app/assets/javascripts/app/views/profile/language.jst.eco:3
 #: app/assets/javascripts/app/views/ticket_zoom/knowledge_base_ai_draft_modal.jst.eco:86
+#: app/assets/javascripts/app/views/ticket_zoom/whatsapp_template_modal.jst.eco:38
+#: app/assets/javascripts/app/views/whatsapp/template_mapping.jst.eco:22
 #: app/frontend/apps/desktop/components/KnowledgeBase/KnowledgeBaseAnswer/KnowledgeBaseAnswerAttributes.vue:97
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSetting/plugins/locale.ts:6
 #: app/frontend/apps/mobile/pages/account/views/AccountOverview.vue:153
@@ -11675,6 +11691,14 @@ msgstr ""
 msgid "Message status"
 msgstr ""
 
+#: app/assets/javascripts/app/views/ticket_zoom/whatsapp_template_modal.jst.eco:52
+msgid "Message template"
+msgstr ""
+
+#: app/assets/javascripts/app/views/whatsapp/index.jst.eco:51
+msgid "Message templates"
+msgstr ""
+
 #: app/assets/javascripts/app/views/telegram/index.jst.eco:26
 #: app/assets/javascripts/app/views/whatsapp/index.jst.eco:35
 msgid "Messages"
@@ -12159,7 +12183,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:63
 #: app/assets/javascripts/app/controllers/_channel/_email_filter.coffee:12
 #: app/assets/javascripts/app/controllers/_channel/_email_signature.coffee:12
-#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:47
+#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:48
 #: app/assets/javascripts/app/controllers/_default_navbar.coffee:14
 #: app/assets/javascripts/app/controllers/translation.coffee:167
 #: app/assets/javascripts/app/views/channel/email_account_overview.jst.eco:159
@@ -12413,7 +12437,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ai/ai_agent.coffee:109
 #: app/assets/javascripts/app/controllers/_ai/provider_connections.coffee:638
-#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:113
+#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:266
 #: app/assets/javascripts/app/controllers/webhook.coffee:172
 #: app/assets/javascripts/app/controllers/widget/two_factor_configuration/modal/password_check.coffee:2
 #: app/assets/javascripts/app/controllers/widget/two_factor_configuration/modal/security_keys.coffee:120
@@ -12548,6 +12572,14 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_plugin/translation_support.coffee:37
 msgid "No Thanks!"
+msgstr ""
+
+#: app/services/service/ticket/whatsapp_template/send.rb:28
+msgid "No WhatsApp channel is available for this ticket."
+msgstr ""
+
+#: app/assets/javascripts/app/views/ticket_zoom/whatsapp_template_modal.jst.eco:4
+msgid "No active WhatsApp channel is available."
 msgstr ""
 
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:112
@@ -12714,6 +12746,11 @@ msgstr ""
 
 #: app/frontend/apps/desktop/components/CommonSimpleEntityList/plugins/user.ts:8
 msgid "No members found"
+msgstr ""
+
+#: app/assets/javascripts/app/views/ticket_zoom/whatsapp_template_modal.jst.eco:59
+#: app/assets/javascripts/app/views/whatsapp/template_mapping.jst.eco:4
+msgid "No message template can be sent via this channel."
 msgstr ""
 
 #: app/frontend/apps/desktop/components/CommonSimpleEntityList/plugins/organization.ts:9
@@ -13941,6 +13978,11 @@ msgstr ""
 msgid "Pagination links"
 msgstr ""
 
+#: app/assets/javascripts/app/views/ticket_zoom/whatsapp_template_parameters.jst.eco:4
+#: app/assets/javascripts/app/views/whatsapp/template_mapping.jst.eco:42
+msgid "Parameter %s"
+msgstr ""
+
 #: app/controllers/integration/smime_controller.rb:81
 msgid "Parameter 'private_key' or 'file' required."
 msgstr ""
@@ -14327,6 +14369,10 @@ msgstr ""
 msgid "Please fill in all fields"
 msgstr ""
 
+#: app/assets/javascripts/app/controllers/ticket_whatsapp_template.coffee:160
+msgid "Please fill in all parameters of the message template."
+msgstr ""
+
 #: app/frontend/shared/form/i18n/locales.ts:518
 #: app/services/service/system/set_system_information.rb:36
 msgid "Please include a valid url."
@@ -14369,6 +14415,10 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_checklist/start.coffee:76
 msgid "Please select a checklist template."
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/ticket_whatsapp_template.coffee:152
+msgid "Please select a message template."
 msgstr ""
 
 #: app/frontend/apps/mobile/pages/ticket/composable/useTicketsMerge.ts:55
@@ -14503,6 +14553,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/profile/imageCropper.jst.eco:5
 #: app/assets/javascripts/app/views/settings/ticket_number.jst.eco:13
 #: app/assets/javascripts/app/views/system_report.jst.eco:20
+#: app/assets/javascripts/app/views/ticket_zoom/whatsapp_template_modal.jst.eco:65
 #: app/assets/javascripts/app/views/widget/text_module.jst.eco:16
 msgid "Preview"
 msgstr ""
@@ -14986,6 +15037,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_channel/sms.coffee:397
 #: app/assets/javascripts/app/views/generic/ticket_perform_action/notification.jst.eco:9
+#: app/assets/javascripts/app/views/ticket_zoom/whatsapp_template_modal.jst.eco:29
 msgid "Recipient"
 msgstr ""
 
@@ -15623,7 +15675,7 @@ msgstr ""
 msgid "Retry security process"
 msgstr ""
 
-#: lib/whatsapp/retry/media.rb:67
+#: lib/whatsapp/retry/media.rb:62
 msgid "Retrying to download the sent media via WhatsApp failed."
 msgstr ""
 
@@ -15898,6 +15950,7 @@ msgid "Saturday"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_channel/microsoft_graph.coffee:215
+#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:124
 #: app/assets/javascripts/app/controllers/_profile/avatar.coffee:155
 #: app/assets/javascripts/app/views/ai/ticket_summary.jst.eco:47
 #: app/assets/javascripts/app/views/integration/clearbit.jst.eco:73
@@ -15982,7 +16035,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_integration/github.coffee:63
 #: app/assets/javascripts/app/controllers/_integration/gitlab.coffee:80
 #: app/assets/javascripts/app/controllers/_integration/idoit.coffee:93
-#: app/assets/javascripts/app/controllers/ticket_zoom.coffee:1234
+#: app/assets/javascripts/app/controllers/ticket_zoom.coffee:1243
 msgid "Saving failed."
 msgstr ""
 
@@ -16623,6 +16676,7 @@ msgstr ""
 msgid "Semantic search will stop working until another provider is selected for it."
 msgstr ""
 
+#: app/assets/javascripts/app/controllers/ticket_whatsapp_template.coffee:4
 #: app/assets/javascripts/app/views/channel/chat.jst.eco:78
 #: app/assets/javascripts/app/views/customer_chat/chat_window.jst.eco:58
 #: public/assets/chat/views/chat.eco:25
@@ -17723,7 +17777,7 @@ msgstr ""
 msgid "Step 3 of 3: WhatsApp Business Webhook"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:63
+#: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:59
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:24
 #: lib/validations/ticket_article_validator/whatsapp_message.rb:11
 msgid "Sticker file"
@@ -18299,7 +18353,7 @@ msgstr ""
 msgid "The 'logout_token' is invalid."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/ticket_zoom/channel.coffee:22
+#: app/assets/javascripts/app/controllers/ticket_zoom/channel.coffee:37
 #: app/frontend/shared/entities/ticket/channel/plugins/whatsapp.ts:25
 msgid "The 24 hour customer service window is now closed, no further WhatsApp messages can be sent."
 msgstr ""
@@ -18420,8 +18474,12 @@ msgstr ""
 msgid "The WhatsApp channel webhook configuration could not be verified."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:159
+#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:312
 msgid "The WhatsApp connection could not be saved."
+msgstr ""
+
+#: app/services/service/ticket/whatsapp_template/send.rb:30
+msgid "The WhatsApp message template is not available."
 msgstr ""
 
 #: lib/whatsapp/webhook/concerns/has_channel.rb:19
@@ -18727,6 +18785,11 @@ msgstr ""
 msgid "The currently selected AI provider does not support embeddings."
 msgstr ""
 
+#: app/assets/javascripts/app/views/ticket_zoom/whatsapp_template_modal.jst.eco:7
+#: app/services/service/ticket/whatsapp_template/send.rb:29
+msgid "The customer has neither a mobile number in international format nor a WhatsApp user ID."
+msgstr ""
+
 #: app/assets/javascripts/app/views/generic/object_import/index.jst.eco:6
 msgid "The data must be in the comma separated values (CSV) format and saved as UTF-8. You can import a CSV file or paste the data directly into the text area."
 msgstr ""
@@ -18866,7 +18929,7 @@ msgstr ""
 msgid "The format of the subject."
 msgstr ""
 
-#: lib/whatsapp/retry/media.rb:65
+#: lib/whatsapp/retry/media.rb:60
 msgid "The given article is not a media article."
 msgstr ""
 
@@ -19014,6 +19077,19 @@ msgstr ""
 msgid "The login is not possible."
 msgstr ""
 
+#: app/assets/javascripts/app/controllers/ticket_whatsapp_template.coffee:182
+msgid "The message could not be sent."
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:147
+#: app/assets/javascripts/app/controllers/ticket_whatsapp_template.coffee:44
+msgid "The message templates could not be loaded."
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:260
+msgid "The message templates could not be saved."
+msgstr ""
+
 #: app/frontend/apps/mobile/components/Form/fields/FieldDate/FieldDatePanel.vue:277
 msgid "The minutes overlay"
 msgstr ""
@@ -19081,6 +19157,10 @@ msgstr ""
 
 #: app/controllers/mentions_controller.rb:43
 msgid "The parameter 'mentionable_type' is invalid."
+msgstr ""
+
+#: app/services/service/ticket/whatsapp_template/send.rb:34
+msgid "The parameters of the WhatsApp message template are incomplete."
 msgstr ""
 
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBasePermissions/FieldKnowledgeBasePermissionsInput.vue:101
@@ -19316,6 +19396,7 @@ msgid "The required parameter 'area' is missing."
 msgstr ""
 
 #: lib/whatsapp/account/phone_numbers.rb:15
+#: lib/whatsapp/account/templates.rb:17
 msgid "The required parameter 'business_id' is missing."
 msgstr ""
 
@@ -20285,6 +20366,10 @@ msgstr ""
 msgid "This message contains images or other content hosted by an external source. It was blocked, but you can download the original formatting."
 msgstr ""
 
+#: app/assets/javascripts/app/views/whatsapp/template_mapping.jst.eco:37
+msgid "This message template has no parameters."
+msgstr ""
+
 #: lib/secure_mailing/smime/incoming.rb:97
 msgid "This message was not signed by its sender."
 msgstr ""
@@ -20332,6 +20417,10 @@ msgstr ""
 
 #: app/views/knowledge_base/public/_top_banner.html.erb:4
 msgid "This page is invisible to the public."
+msgstr ""
+
+#: app/assets/javascripts/app/views/whatsapp/template_mapping.jst.eco:53
+msgid "This parameter may be left empty."
 msgstr ""
 
 #: app/models/knowledge_base/permission.rb:23
@@ -20488,6 +20577,7 @@ msgstr ""
 msgid "Thursday"
 msgstr ""
 
+#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:189
 #: app/assets/javascripts/app/controllers/_manage/ticket.coffee:3
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:51
 #: app/assets/javascripts/app/controllers/_ui_element/_application_selector.coffee:8
@@ -22475,6 +22565,10 @@ msgstr ""
 msgid "Variables"
 msgstr ""
 
+#: app/assets/javascripts/app/views/whatsapp/template_mapping.jst.eco:7
+msgid "Variables of the ticket and of the current agent can be used, e.g. %s or %s. Type \"::\" in a field to choose from the list of variables."
+msgstr ""
+
 #: db/seeds/settings.rb:6969
 msgid "Vector DB"
 msgstr ""
@@ -22571,7 +22665,7 @@ msgstr ""
 msgid "Video URL"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:62
+#: app/assets/javascripts/app/controllers/ticket_zoom/article_action/whatsapp_reply.coffee:58
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:34
 #: lib/validations/ticket_article_validator/whatsapp_message.rb:10
 msgid "Video file"
@@ -22827,14 +22921,14 @@ msgstr ""
 msgid "What values of %s should be synced to users."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:13
+#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:14
 #: app/assets/javascripts/app/views/whatsapp/index.jst.eco:3
 #: app/frontend/shared/entities/ticket-article/action/plugins/whatsapp.ts:186
 #: db/seeds/permissions.rb:179
 msgid "WhatsApp"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:111
+#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:264
 msgid "WhatsApp Account"
 msgstr ""
 
@@ -22844,6 +22938,15 @@ msgstr ""
 
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/article-type/plugins/whatsappMessage.ts:10
 msgid "WhatsApp message"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/ticket_whatsapp_template.coffee:5
+#: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_ticket.coffee:138
+msgid "WhatsApp message template"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/_channel/whatsapp.coffee:122
+msgid "WhatsApp message templates"
 msgstr ""
 
 #: app/assets/javascripts/app/models/trigger.coffee:8
@@ -23255,7 +23358,7 @@ msgstr ""
 msgid "You get notified on this device about updates to your tickets."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/ticket_zoom/channel.coffee:28
+#: app/assets/javascripts/app/controllers/ticket_zoom/channel.coffee:47
 #: app/frontend/shared/entities/ticket/channel/plugins/whatsapp.ts:34
 msgid "You have a 24 hour window to send WhatsApp messages in this conversation. The customer service window closes %s."
 msgstr ""
@@ -24766,6 +24869,7 @@ msgid "open tickets"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_channel/google.coffee:61
+#: app/assets/javascripts/app/views/ticket_zoom/whatsapp_template_parameters.jst.eco:4
 msgid "optional"
 msgstr ""
 

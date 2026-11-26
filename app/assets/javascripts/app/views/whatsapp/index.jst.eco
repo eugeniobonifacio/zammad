@@ -48,6 +48,7 @@
           <% else: %>
             <div class="btn btn--secondary js-enable"><%- @T('Enable') %></div>
           <% end %>
+          <div class="btn btn--secondary js-templates"><%- @T('Message templates') %></div>
           <div class="btn js-edit"><%- @T('Edit') %></div>
         </div>
       </div>

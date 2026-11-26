@@ -31,6 +31,25 @@ RSpec.describe ScheduledWhatsappReminderJob, type: :job do
       )
     end
 
+    context 'when the WhatsApp conversation was started from a ticket of another channel' do
+      let(:ticket) do
+        create(:ticket, preferences: {
+                 channel_id: create(:email_channel).id,
+                 whatsapp:   { channel_id: channel.id, from: { phone_number: '491511234567', display_name: 'Jane Doe' } },
+               })
+      end
+
+      let(:article) { nil }
+
+      it 'adds a reminder article to the ticket' do
+        expect(job.perform(ticket, locale)).to have_attributes(
+          ticket_id: ticket.id,
+          from:      "#{channel.options[:name]} (#{channel.options[:phone_number]})",
+          to:        'Jane Doe (+491511234567)',
+        )
+      end
+    end
+
     context 'when the customer has no phone number' do
       let(:article) { create(:whatsapp_article, ticket: ticket, from_phone_number: nil, from_user_id: 'MY.644848465702660', from_name: 'Jane Doe') }
 

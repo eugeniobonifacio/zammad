@@ -7,6 +7,11 @@ Zammad::Application.routes.draw do
   match api_path + '/channels_whatsapp_webhook/:callback_url_uuid', to: 'channels_whatsapp#perform_webhook', via: :post
 
   scope api_path do
+    resources :ticket_whatsapp_templates,
+              controller: 'ticket_whatsapp_templates',
+              path:       'tickets/:ticket_id/whatsapp_templates',
+              only:       %i[index create]
+
     resources :channels_admin_whatsapp,
               controller: 'channels_admin/whatsapp',
               path:       'channels/admin/whatsapp',
@@ -14,6 +19,8 @@ Zammad::Application.routes.draw do
       member do
         post :enable
         post :disable
+        get  :templates
+        post :templates, action: :update_templates
       end
 
       collection do

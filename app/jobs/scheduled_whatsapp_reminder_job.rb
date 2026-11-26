@@ -12,7 +12,7 @@ class ScheduledWhatsappReminderJob < ApplicationJob
   end
 
   def perform(ticket, locale)
-    channel = Channel.find_by(id: ticket.preferences[:channel_id], area: 'WhatsApp::Business')
+    channel = Whatsapp::TicketChannel.find(ticket)
     return if channel.nil? || !channel.options[:reminder_active]
 
     # Do not run for closed tickets.

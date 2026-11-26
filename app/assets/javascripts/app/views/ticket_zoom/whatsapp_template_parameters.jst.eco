@@ -1,0 +1,10 @@
+<% for index in @parameters: %>
+  <div class="form-group">
+    <div class="formGroup-label">
+      <label for="whatsapp-template-parameter-<%= index %>"><%- @T('Parameter %s', index) %><% if @optional[index - 1]: %> <span class="text-muted">(<%- @T('optional') %>)</span><% end %></label>
+    </div>
+    <div class="controls">
+      <input id="whatsapp-template-parameter-<%= index %>" class="form-control js-parameter" type="text" value="<%= @values[index - 1] || '' %>" <% if !@optional[index - 1]: %>required<% end %>>
+    </div>
+  </div>
+<% end %>

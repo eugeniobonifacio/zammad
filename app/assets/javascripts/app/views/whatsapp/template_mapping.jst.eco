@@ -1,0 +1,60 @@
+<% if @error: %>
+  <div class="alert alert--danger" role="alert"><%= @error %></div>
+<% else if _.isEmpty(@templates): %>
+  <div class="alert alert--warning" role="alert"><%- @T('No message template can be sent via this channel.') %></div>
+<% else: %>
+  <p><%- @T('Define a default value for each parameter of a message template. It is filled in when an agent selects the template, and can be changed before sending.') %></p>
+  <p class="help-block"><%- @T('Variables of the ticket and of the current agent can be used, e.g. %s or %s. Type "::" in a field to choose from the list of variables.', '#{ticket.customer.firstname}', '#{user.firstname}') %></p>
+  <% for template in @templates: %>
+    <div class="js-template">
+      <hr>
+      <h3><%= template.name %></h3>
+      <div class="form-group">
+        <label class="inline-label checkbox-replacement">
+          <input type="checkbox" class="js-templateHidden" name="hidden::<%= template.name %>" value="true" data-template="<%= template.name %>" <% if template.hidden: %>checked<% end %>>
+          <%- @Icon('checkbox', 'icon-unchecked') %>
+          <%- @Icon('checkbox-checked', 'icon-checked') %>
+          <span class="label-text"><%- @T('Hide this message template from the agents.') %></span>
+        </label>
+      </div>
+      <div class="form-group">
+        <div class="formGroup-label">
+          <label for="whatsapp-template-<%= template.name %>-language"><%- @T('Language') %></label>
+        </div>
+        <div class="controls controls--select">
+          <select id="whatsapp-template-<%= template.name %>-language" class="form-control js-templateLanguage">
+            <% for variant in template.variants: %>
+              <option value="<%= variant.language %>" <% if variant.language is template.language: %>selected<% end %>><%= variant.language %></option>
+            <% end %>
+          </select>
+          <%- @Icon('arrow-down', 'dropdown-arrow') %>
+        </div>
+      </div>
+      <% for variant in template.variants: %>
+        <pre class="js-templateBody <% if variant.language isnt template.language: %>hide<% end %>" data-language="<%= variant.language %>"><%= variant.body %></pre>
+      <% end %>
+      <% if template.parameter_count is 0: %>
+        <p class="help-block"><%- @T('This message template has no parameters.') %></p>
+      <% else: %>
+        <% for parameter, index in template.parameters: %>
+          <div class="form-group">
+            <div class="formGroup-label">
+              <label for="whatsapp-template-<%= template.name %>-<%= index %>"><%- @T('Parameter %s', index + 1) %></label>
+            </div>
+            <div class="controls">
+              <div class="richtext form-control">
+                <div id="whatsapp-template-<%= template.name %>-<%= index %>" class="js-templateParameter" contenteditable="true" dir="auto" data-name="parameter::<%= template.name %>::<%= index %>" data-template="<%= template.name %>" data-index="<%= index %>"><%= parameter.value %></div>
+              </div>
+            </div>
+            <label class="inline-label checkbox-replacement">
+              <input type="checkbox" class="js-templateParameterOptional" name="optional::<%= template.name %>::<%= index %>" value="true" data-template="<%= template.name %>" data-index="<%= index %>" <% if parameter.optional: %>checked<% end %>>
+              <%- @Icon('checkbox', 'icon-unchecked') %>
+              <%- @Icon('checkbox-checked', 'icon-checked') %>
+              <span class="label-text"><%- @T('This parameter may be left empty.') %></span>
+            </label>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

@@ -3,6 +3,7 @@ class ChannelWhatsapp extends App.ControllerSubContent
   events:
     'click .js-new':     'new'
     'click .js-edit':    'edit'
+    'click .js-templates': 'templates'
     'click .js-delete':  'delete'
     'click .js-disable': 'disable'
     'click .js-enable':  'enable'
@@ -60,6 +61,16 @@ class ChannelWhatsapp extends App.ControllerSubContent
       headPrefix: __('Edit')
     )
 
+  templates: (e) =>
+    e.preventDefault()
+
+    id = $(e.target).closest('.action').data('id')
+
+    new WhatsappTemplateMappingModal(
+      container: @el.parents('.content')
+      channel:   App.Channel.find(id)
+    )
+
   delete: (e) =>
     e.preventDefault()
     id = $(e.target).closest('.action').data('id')
@@ -105,6 +116,148 @@ class ChannelWhatsapp extends App.ControllerSubContent
       processData: true
       success: =>
         @load()
+    )
+
+class WhatsappTemplateMappingModal extends App.ControllerModal
+  head: __('WhatsApp message templates')
+  shown: false
+  buttonSubmit: __('Save')
+  buttonCancel: true
+  large: true
+
+  constructor: ->
+    super
+    @fetch()
+
+  url: =>
+    "#{@apiPath}/channels/admin/whatsapp/#{@channel.id}/templates"
+
+  fetch: =>
+    @ajax(
+      id:          "whatsapp_templates_#{@channel.id}"
+      type:        'GET'
+      url:         @url()
+      processData: true
+      success:     (data) =>
+        @templates = data.templates
+        @render()
+      error:       (xhr) =>
+        details    = xhr.responseJSON || {}
+        @templates = []
+        @error     = details.error_human || details.error || App.i18n.translatePlain('The message templates could not be loaded.')
+
+        # Nothing was loaded, so there is nothing to save.
+        @buttonSubmit = false
+        @render()
+    )
+
+  content: =>
+    for template in @templates
+      template.language = @preferredLanguage(template.variants)
+
+    $(App.view('whatsapp/template_mapping')(
+      templates: @templates
+      error:     @error
+    ))
+
+  events:
+    'submit form':                        'submit'
+    'click .js-submit:not(.is-disabled)': 'submit'
+    'click .js-cancel':                   'cancel'
+    'click .js-close':                    'cancel'
+    'change .js-templateLanguage':        'languageChanged'
+
+  # The values are edited in single line text fields which offer the variables after typing "::".
+  post: =>
+    @placeholder?.releaseController()
+    @placeholder = undefined
+
+    fields = @$('.js-templateParameter')
+    return if !fields.length
+
+    fields.ce(
+      mode:      'textonly'
+      multiline: false
+    )
+
+    @placeholder = new App.WidgetPlaceholder(
+      el:       @$('.modal-body')
+      selector: '.js-templateParameter'
+      objects:  [
+        {
+          prefix:  'ticket'
+          object:  'Ticket'
+          display: __('Ticket')
+        },
+        {
+          prefix:  'user'
+          object:  'User'
+          display: __('Current User')
+        },
+      ]
+    )
+
+  onClosed: =>
+    @placeholder?.releaseController()
+
+  # The text of a template is shown in the language of the admin, if it exists in it.
+  preferredLanguage: (variants) ->
+    locale    = (App.i18n.get() || '').toLowerCase()
+    languages = _.map(variants, (variant) -> variant.language)
+
+    _.find(languages, (language) -> language.toLowerCase().replace('_', '-') is locale) ||
+      _.find(languages, (language) -> language.toLowerCase().split('_')[0] is locale.split('-')[0]) ||
+      languages[0]
+
+  languageChanged: (e) ->
+    select = $(e.currentTarget)
+
+    select.closest('.js-template').find('.js-templateBody').each (index, body) ->
+      $(body).toggleClass('hide', $(body).data('language') isnt select.val())
+
+  # One list of parameters per template name, in the order of the parameters.
+  mapping: =>
+    result = {}
+
+    @$('.js-templateParameter').each (index, input) =>
+      name     = $(input).data('template')
+      position = parseInt($(input).data('index'), 10)
+      optional = @$(".js-templateParameterOptional[data-template=\"#{name}\"][data-index=\"#{position}\"]")
+
+      result[name] ||= []
+      result[name][position] =
+        value:    $(input).text().trim()
+        optional: optional.prop('checked') is true
+
+    result
+
+  hiddenTemplates: =>
+    _.map(@$('.js-templateHidden:checked'), (input) -> $(input).data('template'))
+
+  onSubmit: (e) =>
+    return if @error or _.isEmpty(@templates)
+
+    @clearAlerts()
+    @formDisable(e)
+
+    @ajax(
+      id:          "whatsapp_templates_update_#{@channel.id}"
+      type:        'POST'
+      url:         @url()
+      data:        JSON.stringify(
+        templates:           _.map(@templates, (template) -> template.name)
+        template_parameters: @mapping()
+        hidden_templates:    @hiddenTemplates()
+      )
+      processData: true
+      success:     =>
+        # The changes are saved, closing must not ask to discard them.
+        @initalFormParamsIgnore = true
+        @close()
+      error:       (xhr) =>
+        @formEnable(e)
+        details = xhr.responseJSON || {}
+        @showAlert(details.error_human || details.error || App.i18n.translatePlain('The message templates could not be saved.'))
     )
 
 class WhatsappAccountCloudAPIModal extends App.ControllerModal

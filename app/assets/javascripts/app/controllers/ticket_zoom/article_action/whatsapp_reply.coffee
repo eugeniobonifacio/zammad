@@ -39,13 +39,9 @@ class WhatsappReply
   @articleTypes: (articleTypes, ticket, ui) ->
     return articleTypes if ticket.currentView() is 'customer'
 
-    return articleTypes if !ticket || !ticket.create_article_type_id
+    return articleTypes if !ticket || !@isWhatsappTicket(ticket)
 
     return articleTypes if !@canUseWhatsapp(ticket)
-
-    articleTypeCreate = App.TicketArticleType.find(ticket.create_article_type_id).name
-
-    return articleTypes if articleTypeCreate isnt 'whatsapp message'
 
     articleTypes.push {
       name:              'whatsapp message'
@@ -86,9 +82,17 @@ class WhatsappReply
 
     params
 
+  # Tickets of other channels hold a WhatsApp conversation too, if it was started from them.
+  @isWhatsappTicket: (ticket) ->
+    return true if ticket.preferences?.whatsapp?.channel_id
+    return false if !ticket.create_article_type_id
+
+    App.TicketArticleType.find(ticket.create_article_type_id).name is 'whatsapp message'
+
   @canUseWhatsapp: (ticket) ->
     alert = new App.TicketZoomChannel(ticket).channelAlert()
 
-    alert?.type and alert.type != 'danger'
+    # While a message template awaits the reply of the customer, no window is open.
+    alert?.type and alert.type != 'danger' and !alert.awaitingReply
 
 App.Config.set('300-WhatsappReply', WhatsappReply, 'TicketZoomArticleAction')

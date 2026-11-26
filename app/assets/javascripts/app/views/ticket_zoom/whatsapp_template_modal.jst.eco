@@ -1,0 +1,72 @@
+<% if @error: %>
+  <div class="alert alert--danger" role="alert"><%= @error %></div>
+<% else if _.isEmpty(@channels): %>
+  <div class="alert alert--warning" role="alert"><%- @T('No active WhatsApp channel is available.') %></div>
+<% else: %>
+  <% if !@recipient: %>
+    <div class="alert alert--warning" role="alert"><%- @T('The customer has neither a mobile number in international format nor a WhatsApp user ID.') %></div>
+  <% end %>
+  <% if @channels.length > 1: %>
+    <div class="form-group">
+      <div class="formGroup-label">
+        <label for="whatsapp-template-channel"><%- @T('Channel') %></label>
+      </div>
+      <div class="controls controls--select">
+        <select id="whatsapp-template-channel" class="form-control" name="channel_id">
+          <% if !@channelId: %>
+            <option value="">-</option>
+          <% end %>
+          <% for channel in @channels: %>
+            <option value="<%= channel.id %>" <% if channel.id is @channelId: %>selected<% end %>><%= channel.name %> (<%= channel.phone_number %>)</option>
+          <% end %>
+        </select>
+        <%- @Icon('arrow-down', 'dropdown-arrow') %>
+      </div>
+    </div>
+  <% end %>
+  <div class="form-group">
+    <div class="formGroup-label">
+      <label for="whatsapp-template-recipient"><%- @T('Recipient') %></label>
+    </div>
+    <div class="controls">
+      <input id="whatsapp-template-recipient" class="form-control" type="text" value="<%= @recipient %>" readonly>
+    </div>
+  </div>
+  <% if !_.isEmpty(@languages): %>
+    <div class="form-group">
+      <div class="formGroup-label">
+        <label for="whatsapp-template-language"><%- @T('Language') %></label>
+      </div>
+      <div class="controls controls--select">
+        <select id="whatsapp-template-language" class="form-control" name="language">
+          <% for language in @languages: %>
+            <option value="<%= language %>" <% if language is @language: %>selected<% end %>><%= language %></option>
+          <% end %>
+        </select>
+        <%- @Icon('arrow-down', 'dropdown-arrow') %>
+      </div>
+    </div>
+  <% end %>
+  <div class="form-group">
+    <div class="formGroup-label">
+      <label for="whatsapp-template-name"><%- @T('Message template') %></label>
+    </div>
+    <div class="controls controls--select">
+      <select id="whatsapp-template-name" class="form-control" name="template"></select>
+      <%- @Icon('arrow-down', 'dropdown-arrow') %>
+    </div>
+    <% if _.isEmpty(@templates): %>
+      <p class="help-block"><%- @T('No message template can be sent via this channel.') %></p>
+    <% end %>
+  </div>
+  <div class="js-parameters"></div>
+  <div class="form-group">
+    <div class="formGroup-label">
+      <label><%- @T('Preview') %></label>
+    </div>
+    <div class="controls">
+      <pre class="js-preview"></pre>
+      <p class="help-block js-buttons hide"></p>
+    </div>
+  </div>
+<% end %>

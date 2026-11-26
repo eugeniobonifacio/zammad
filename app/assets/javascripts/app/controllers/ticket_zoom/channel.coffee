@@ -9,12 +9,27 @@ class App.TicketZoomChannel
 
   whatsappAlert: =>
     lastWhatsappTimestamp = @ticket.preferences.whatsapp.timestamp_incoming
+    lastTemplateTimestamp = @ticket.preferences.whatsapp.timestamp_template
 
-    # In case the customer service window is not open yet, or the ticket is closed, hide the alert.
-    return null if not lastWhatsappTimestamp or /^(closed|merged|removed)$/.test(@ticket.state.name)
+    # In case the ticket is closed, hide the alert.
+    return null if /^(closed|merged|removed)$/.test(@ticket.state.name)
 
     # Determine the end of the customer service window and set the appropriate alert text and type.
-    timeWindowEnd = new Date(lastWhatsappTimestamp * 1000 + 24 * 60 * 60 * 1000)
+    timeWindowEnd = new Date(lastWhatsappTimestamp * 1000 + 24 * 60 * 60 * 1000) if lastWhatsappTimestamp
+
+    # If no time window is open, but a message template was sent since the last message
+    #   of the customer, return an info alert: the window opens with the reply of the customer.
+    if (not timeWindowEnd or timeWindowEnd <= new Date()) and lastTemplateTimestamp and (not lastWhatsappTimestamp or parseInt(lastTemplateTimestamp, 10) > parseInt(lastWhatsappTimestamp, 10))
+      return {
+        text: __('A WhatsApp message template was sent %s. Further WhatsApp messages can be sent as soon as the customer replies.')
+        textPlaceholder: App.ViewHelpers.humanTime(new Date(lastTemplateTimestamp * 1000))
+        noQuote: true
+        type: 'info'
+        awaitingReply: true
+      }
+
+    # In case the customer service window is not open yet, hide the alert.
+    return null if not timeWindowEnd
 
     # If time window is already closed, return an error alert.
     if timeWindowEnd <= new Date()

@@ -134,6 +134,11 @@ class SidebarTicket extends App.Controller
           name:     'customer-change'
           callback: @changeCustomer
         )
+        @item.sidebarActions.push(
+          title:    __('WhatsApp message template')
+          name:     'whatsapp-template'
+          callback: @showWhatsappTemplate
+        )
     @item
 
   reload: (args) =>
@@ -226,6 +231,12 @@ class SidebarTicket extends App.Controller
     new App.TicketMerge(
       ticket:    @ticket
       taskKey:   @taskKey
+      container: @el.closest('.content')
+    )
+
+  showWhatsappTemplate: =>
+    new App.TicketWhatsappTemplate(
+      ticket:    @ticket
       container: @el.closest('.content')
     )
 

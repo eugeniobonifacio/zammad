@@ -67,6 +67,63 @@ RSpec.describe 'WhatsApp channel admin API endpoints', aggregate_failures: true,
     end
   end
 
+  describe 'GET /api/v1/channels_admin/whatsapp/ID/templates' do
+    let(:channel)   { create(:whatsapp_channel) }
+    let(:templates) do
+      [{ name: 'welcome', variants: [{ language: 'en', body: 'Hello {{1}}!' }], hidden: false, parameter_count: 1, parameters: [{ value: '', optional: false }] }]
+    end
+
+    before do
+      allow(Service::Channel::Whatsapp::TemplateMapping::Show).to receive(:execute).and_return(templates)
+    end
+
+    it 'returns the templates with their parameter mapping' do
+      get "/api/v1/channels/admin/whatsapp/#{channel.id}/templates"
+
+      expect(response).to have_http_status(:ok)
+      expect(json_response).to eq('templates' => templates.map(&:deep_stringify_keys))
+      expect(Service::Channel::Whatsapp::TemplateMapping::Show).to have_received(:execute).with(channel:)
+    end
+
+    context 'when the user is an agent', authenticated_as: :agent do
+      let(:agent) { create(:agent) }
+
+      it 'denies access' do
+        get "/api/v1/channels/admin/whatsapp/#{channel.id}/templates"
+
+        expect(response).to have_http_status(:forbidden)
+      end
+    end
+  end
+
+  describe 'POST /api/v1/channels_admin/whatsapp/ID/templates' do
+    let(:channel) { create(:whatsapp_channel) }
+    let(:mapping) { { 'welcome' => [{ 'value' => 'Jane', 'optional' => true }] } }
+
+    before do
+      allow(Service::Channel::Whatsapp::TemplateMapping::Update).to receive(:execute).and_return(channel)
+    end
+
+    it 'stores the parameter mapping' do
+      post "/api/v1/channels/admin/whatsapp/#{channel.id}/templates", params: { templates: %w[welcome thanks], template_parameters: mapping, hidden_templates: ['thanks'] }, as: :json
+
+      expect(response).to have_http_status(:ok)
+      expect(Service::Channel::Whatsapp::TemplateMapping::Update).to have_received(:execute)
+        .with(channel:, names: %w[welcome thanks], mapping:, hidden: ['thanks'])
+    end
+
+    context 'when the user is an agent', authenticated_as: :agent do
+      let(:agent) { create(:agent) }
+
+      it 'denies access' do
+        post "/api/v1/channels/admin/whatsapp/#{channel.id}/templates", params: { template_parameters: mapping }, as: :json
+
+        expect(response).to have_http_status(:forbidden)
+        expect(Service::Channel::Whatsapp::TemplateMapping::Update).not_to have_received(:execute)
+      end
+    end
+  end
+
   describe 'POST /api/v1/channels_admin/whatsapp/preload' do
     it 'returns phone numbers to show in a form' do
       params = { business_id: '123', access_token: 'token' }

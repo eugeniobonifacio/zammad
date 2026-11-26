@@ -130,6 +130,80 @@ RSpec.describe Service::Ticket::Article::Type::WhatsappMessage::Deliver do
           end
         end
 
+        context 'with a message template' do
+          let(:messages_api) { instance_double(WhatsappSdk::Api::Messages, send_template: internal_response) }
+          let(:template)     { { name: 'welcome', language: 'en', parameters: ['Jane'] } }
+
+          let(:factory_options) do
+            { preferences: { whatsapp: { template: } } }
+          end
+
+          before do
+            allow(WhatsappSdk::Api::Messages).to receive(:new).and_return(messages_api)
+          end
+
+          it_behaves_like 'successful delivery'
+
+          it 'sends the template by its name and parameters instead of the body' do
+            service_result
+
+            expect(messages_api).to have_received(:send_template).with(
+              hash_including(
+                recipient_number: be_present,
+                name:             'welcome',
+                language:         'en',
+                components_json:  [{ type: 'body', parameters: [{ type: 'text', text: 'Jane' }] }],
+              )
+            )
+          end
+
+          it 'keeps the template in the article preferences' do
+            expect(service_result.preferences[:whatsapp]).to include(
+              'message_id' => message_id,
+              'template'   => template.stringify_keys,
+            )
+          end
+
+          context 'with an incomplete template' do
+            let(:template) { { name: 'welcome', parameters: 'Jane' } }
+
+            it_behaves_like 'permanent delivery failure'
+
+            it 'does not send anything', :aggregate_failures do
+              expect { service_result }.to raise_error(Service::Ticket::Article::Type::PermanentDeliveryError)
+
+              expect(messages_api).not_to have_received(:send_template)
+            end
+          end
+
+          context 'when the ticket belongs to another channel' do
+            let(:email_channel)    { create(:email_channel) }
+            let(:whatsapp_channel) { create(:whatsapp_channel) }
+
+            let(:ticket) do
+              create(:ticket, preferences: {
+                       channel_id: email_channel.id,
+                       whatsapp:   { channel_id: whatsapp_channel.id, from: { phone_number: '491511234567', display_name: 'Jane' } },
+                     })
+            end
+
+            let(:article) do
+              create(:ticket_article, ticket:, sender_name: 'Agent', type_name: 'whatsapp message', preferences: { whatsapp: { template: } })
+            end
+
+            it_behaves_like 'successful delivery'
+
+            it 'sends via the WhatsApp channel the conversation was started with' do
+              allow(Whatsapp::Outgoing::Message::Template).to receive(:new).and_call_original
+
+              service_result
+
+              expect(Whatsapp::Outgoing::Message::Template).to have_received(:new)
+                .with(hash_including(phone_number_id: whatsapp_channel.options[:phone_number_id], recipient_number: '491511234567'))
+            end
+          end
+        end
+
         context 'with an media whatsapp article (image)' do
           let(:media_id)                { Faker::Number.unique.number(digits: 15) }
           let(:internal_response_media) { Struct.new(:id).new(media_id) }

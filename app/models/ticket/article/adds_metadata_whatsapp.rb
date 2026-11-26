@@ -51,7 +51,7 @@ module Ticket::Article::AddsMetadataWhatsapp
   end
 
   def metadata_whatsapp_process_from_and_to
-    channel = Channel.lookup(id: ticket.preferences['channel_id'])
+    channel = Whatsapp::TicketChannel.find(ticket)
 
     return if !channel
 

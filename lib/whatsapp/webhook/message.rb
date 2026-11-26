@@ -159,9 +159,11 @@ class Whatsapp::Webhook::Message
 
   def find_ticket
     state_ids        = Ticket::State.by_category_ids(:resolved)
-    possible_tickets = Ticket.where(customer_id: @user.id).where.not(state_id: state_ids).reorder(:updated_at)
+    possible_tickets = Ticket.where(customer_id: @user.id).where.not(state_id: state_ids).reorder(updated_at: :desc, id: :desc)
 
-    possible_tickets.find_each.find { |possible_ticket| possible_ticket.preferences[:channel_id] == @channel.id }
+    # Several tickets of a customer can hold a WhatsApp conversation, if one was started
+    #   from a ticket of another channel. The reply belongs to the most recently used one.
+    possible_tickets.to_a.find { |possible_ticket| Whatsapp::TicketChannel.id(possible_ticket) == @channel.id }
   end
 
   def default_create_ticket_state

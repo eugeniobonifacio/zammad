@@ -23,6 +23,31 @@ RSpec.describe Ticket::Article::AddsMetadataWhatsapp do
       expect(article.to).to eq("#{ticket_whatsapp_from[:display_name]} (+#{ticket_whatsapp_from[:phone_number]})")
     end
 
+    context 'when the WhatsApp conversation was started from a ticket of another channel' do
+      let(:channel) { create(:whatsapp_channel) }
+
+      let(:ticket) do
+        create(:ticket, preferences: {
+                 channel_id: create(:email_channel).id,
+                 whatsapp:   { channel_id: channel.id, from: { phone_number: '491511234567', display_name: 'Jane Doe' } },
+               })
+      end
+
+      it 'uses the WhatsApp channel and the recipient of the conversation', :aggregate_failures do
+        expect(article.from).to eq("#{agent.firstname} #{agent.lastname} via #{channel.options[:name]} (#{channel.options[:phone_number]})")
+        expect(article.to).to eq('Jane Doe (+491511234567)')
+      end
+    end
+
+    context 'when the ticket belongs to another channel only' do
+      let(:ticket) { create(:ticket, preferences: { channel_id: create(:email_channel).id }) }
+
+      it 'does not add metadata of the other channel', :aggregate_failures do
+        expect(article.from).not_to include(' via ')
+        expect(article.to).not_to include('(+')
+      end
+    end
+
     context 'when the customer has no phone number' do
       let(:ticket) do
         create(:whatsapp_article, :inbound, from_phone_number: nil, from_user_id: 'MY.644848465702660', from_username:).ticket

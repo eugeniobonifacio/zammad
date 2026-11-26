@@ -28,6 +28,23 @@ class ChannelsAdmin::WhatsappController < ChannelsAdmin::BaseController
     raise Exceptions::UnprocessableContent, e.message
   end
 
+  def templates
+    render json: { templates: Service::Channel::Whatsapp::TemplateMapping::Show.execute(channel: find_channel) }
+  end
+
+  def update_templates
+    permitted = params.permit(templates: [], template_parameters: {}, hidden_templates: []).to_h
+
+    Service::Channel::Whatsapp::TemplateMapping::Update.execute(
+      channel: find_channel,
+      names:   permitted[:templates] || [],
+      mapping: permitted[:template_parameters] || {},
+      hidden:  permitted[:hidden_templates] || [],
+    )
+
+    render json: { status: :ok }
+  end
+
   def preload
     unmasked = unmask_preload_params
 
@@ -38,6 +55,10 @@ class ChannelsAdmin::WhatsappController < ChannelsAdmin::BaseController
   end
 
   private
+
+  def find_channel
+    Channel.in_area(area).find(params[:id])
+  end
 
   def unmask_preload_params
     return params if params[:channel_id].blank?

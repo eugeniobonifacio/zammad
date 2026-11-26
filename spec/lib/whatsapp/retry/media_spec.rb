@@ -48,6 +48,26 @@ RSpec.describe Whatsapp::Retry::Media, :aggregate_failures do
       end
     end
 
+    context 'when the WhatsApp conversation was started from a ticket of another channel' do
+      let(:ticket) { create(:ticket, group:, preferences: { channel_id: create(:email_channel).id }) }
+
+      before do
+        # The article factory sets the WhatsApp preferences of the ticket, the channel is linked afterwards.
+        article.ticket.tap do |ticket|
+          ticket.preferences[:whatsapp][:channel_id] = channel.id
+          ticket.save!
+        end
+        article.reload
+
+        allow_any_instance_of(Whatsapp::Incoming::Media).to receive(:download).and_return(['example-content', 'text/plain'])
+        UserInfo.current_user_id = agent.id
+      end
+
+      it 'creates the attachment via the WhatsApp channel' do
+        expect { instance.process }.to change { article.attachments.count }.by(1)
+      end
+    end
+
     context 'with a whatsapp article without failed media download' do
       it 'returns a user error' do
         article.preferences.delete(:whatsapp)

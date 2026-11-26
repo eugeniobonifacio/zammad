@@ -616,12 +616,13 @@ class App.TicketZoom extends App.Controller
         )
 
         # Check if the alert should be shown.
-        #   Normally, this is a concern of the associated channel, so we only render it if it's known.
-        if @ticket.preferences?.channel_id
-          new App.TicketZoomAlert(
-            el:        elLocal.find('.js-ticketAlertContainer')
-            object_id: @ticket_id
-          )
+        #   Normally, this is a concern of the associated channel. It is always set up, because a
+        #   ticket of any channel can get a WhatsApp conversation while it is open, the alert
+        #   stays hidden as long as there is nothing to show.
+        new App.TicketZoomAlert(
+          el:        elLocal.find('.js-ticketAlertContainer')
+          object_id: @ticket_id
+        )
 
       new App.TicketZoomSetting(
         el:        elLocal.find('.js-settingContainer')
