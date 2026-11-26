@@ -11,9 +11,13 @@ class App.TicketZoomAlert extends App.ControllerObserver
     if not alert
       @html ''
       @el.addClass('hide')
+      @changed?()
       return
 
     element = App.view('ticket_zoom/alert')(alert: alert)
 
     @html element
     @el.removeClass('hide')
+
+    # The alert may appear, disappear or change its height at any time, the page has to make room for it.
+    @changed?()

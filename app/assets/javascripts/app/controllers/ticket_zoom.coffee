@@ -507,6 +507,13 @@ class App.TicketZoom extends App.Controller
 
     @scrollHeaderPos = scroll
 
+  # Recalculates the space of the alert above the ticket, also if the scroll position did not change.
+  positionPageAlertChanged: =>
+    return if !@scrollPageAlert?.length or !@main?.length
+
+    @scrollHeaderPos = undefined
+    @positionPageHeaderUpdate()
+
   isPageAlertVisible: =>
     not @scrollPageAlert.hasClass('hide')
 
@@ -622,6 +629,7 @@ class App.TicketZoom extends App.Controller
         new App.TicketZoomAlert(
           el:        elLocal.find('.js-ticketAlertContainer')
           object_id: @ticket_id
+          changed:   @positionPageAlertChanged
         )
 
       new App.TicketZoomSetting(
