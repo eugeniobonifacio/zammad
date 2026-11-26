@@ -16725,6 +16725,10 @@ msgstr ""
 msgid "Send mails via"
 msgstr ""
 
+#: app/assets/javascripts/app/controllers/ticket_zoom/channel.coffee:42
+msgid "Send message template"
+msgstr ""
+
 #: app/assets/javascripts/app/views/whatsapp/account_phone_number.jst.eco:40
 msgid "Send out automatic reminders to customers asking them for reply if the 24-hour window is about to expire."
 msgstr ""

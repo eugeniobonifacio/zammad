@@ -4,4 +4,7 @@
   <% else: %>
     <%- @T(@alert.text, @alert.textPlaceholder) %>
   <% end %>
+  <% if @alert.action: %>
+    <a href="#" class="btn btn--small space-left js-alertAction" data-action="<%= @alert.action.name %>"><%- @T(@alert.action.label) %></a>
+  <% end %>
 </div>

@@ -36,6 +36,10 @@ class App.TicketZoomChannel
       return {
         text: __('The 24 hour customer service window is now closed, no further WhatsApp messages can be sent.')
         type: 'danger'
+        # The window opens again with the reply of the customer to a message template.
+        action:
+          name:  'whatsapp-template'
+          label: __('Send message template')
       }
 
     # Otherwise, return a warning alert with a "humanized" end time of the window.
